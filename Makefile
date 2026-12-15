@@ -1,3 +1,15 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: yaozhou <yaozhou@student.42vienna.com      +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/12/15 14:51:08 by yaozhou           #+#    #+#              #
+#    Updated: 2026/12/15 14:51:11 by yaozhou          ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 # Target and resources
 NAME			= libftprintf.a
 SRC				= ft_printf.c \
@@ -41,7 +53,7 @@ fclean: clean
 re: fclean all
 
 test: $(TESTSRC) $(NAME)
-	$(CC) -Wall -Werror -Werror $(TESTSRC) -L. -lftprintf -o $(TEST)
+	$(CC) -Wall -Wextra -Werror $(TESTSRC) -L. -lftprintf -o $(TEST)
 
 -include $(DEPS)
 
