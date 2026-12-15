@@ -1,7 +1,6 @@
 # Target and resources
 NAME			= libftprintf.a
 SRC				= ft_printf.c \
-				  ft_writeadr.c \
 				  ft_writehex.c \
 				  ft_writenbr.c \
 				  ft_writestr.c
@@ -20,7 +19,7 @@ AFLAGS			= -rcs
 RM				= rm
 
 # Testing
-TEST			= a.out
+TEST			= test
 TESTSRC			= test.c
 
 all: $(NAME)
@@ -41,8 +40,8 @@ fclean: clean
 re: fclean all
 
 test: $(TESTSRC) $(NAME)
-	$(CC) $(CFLAGS) $(TESTSRC) -L. -lftprintf
+	$(CC) $(CFLAGS) $(TESTSRC) -L. -lftprintf -o $(TEST)
 
 -include $(DEPS)
 
-.PHONY: all clean fclean re 
+.PHONY: all clean fclean re
