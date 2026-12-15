@@ -2,12 +2,12 @@
 #include <stdarg.h>
 #include <unistd.h>
 
-static int	ft_checkcursor(char *cursor, va_list *args)
+static int	ft_checkcursor(const char *cursor, va_list *args)
 {
 	if (!*cursor)
-		return (0);
+		return (-1);
 	else if (*cursor == '%')
-		return ((int)write(1, &"%", 1));
+		return ((int)write(1, "%", 1));
 	else if (*cursor == 'c')
 		return ((int)
 			write(1, &(unsigned char){va_arg(*args, unsigned int)}, 1));
@@ -29,28 +29,23 @@ static int	ft_checkcursor(char *cursor, va_list *args)
 int	ft_printf(const char *s, ...)
 {
 	va_list	args;
-	char	*cursor;
 	int		written;
 	int		result;
 
+	if (!s)
+		return (-1);
 	va_start(args, s);
 	written = 0;
-	cursor = (char *)s;
-	while (*cursor)
+	while (*s)
 	{
-		if (*cursor == '%' && *(cursor + 1))
-		{
-			cursor++;
-			result = ft_checkcursor(cursor, &args);
-			if (result == -1)
-				return (-1);
-			written += result;
-		}
-		else if (write(1, cursor, 1) == -1)
-			return (-1);
+		if (*s == '%')
+			result = ft_checkcursor(++s, &args);
 		else
-			written++;
-		cursor++;
+			result = write(1, s, 1);
+		if (result == -1)
+			return (va_end(args), -1);
+		written += result;
+		s++;
 	}
 	return (va_end(args), written);
 }

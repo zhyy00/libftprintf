@@ -20,7 +20,7 @@ RM				= rm
 
 # Testing
 TEST			= test
-TESTSRC			= test.c
+TESTSRC			= .test.c
 
 all: $(NAME)
 
@@ -36,12 +36,13 @@ clean:
 
 fclean: clean
 	$(RM) -f $(NAME)
+	$(RM) -f $(TEST)
 
 re: fclean all
 
 test: $(TESTSRC) $(NAME)
-	$(CC) $(CFLAGS) $(TESTSRC) -L. -lftprintf -o $(TEST)
+	$(CC) -Wall -Werror -Werror $(TESTSRC) -L. -lftprintf -o $(TEST)
 
 -include $(DEPS)
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test
